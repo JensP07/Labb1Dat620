@@ -2,7 +2,7 @@ from matrix import *
 import sys
 import matplotlib.pyplot as plt
 
-if sys.argv != 2:
+if len(sys.argv) != 2:
     print("Error: Invalid format")
     print("Usage: python3 native_regression.py <filename>")
     sys.exit()
@@ -24,7 +24,7 @@ Xpt = transpose(Xp)
 
 Y2 = []
 for i in X:
-    Y2.append(i*b+m)
+    Y2.append(i*m+b)
 
 plt.plot(X,Y, "ro")
 plt.plot(X,Y2)

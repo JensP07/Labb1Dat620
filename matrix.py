@@ -1,4 +1,6 @@
 def transpose(matrix): #Antar man kan kolla på elementet i column n och sen lägga den i en rad n
+    if len(matrix) == 0: #Nytt fixar error när tom lista skickas in
+        return []
     column = 0
     matrix_transpose = []
     row_transpose = []
@@ -16,7 +18,7 @@ def transpose(matrix): #Antar man kan kolla på elementet i column n och sen lä
                 row_transpose = []
 
     return matrix_transpose
-
+""" Original code
 def powers(list,start_power,end_power): #Antar att start_ end_ kommer vara det vi ska iterera över
     row = []
     new_matrix = []
@@ -29,13 +31,60 @@ def powers(list,start_power,end_power): #Antar att start_ end_ kommer vara det v
             if len(row) == end_power:
                 new_matrix.append(row)
                 row = []
+    return new_matrix """
+
+def powers(lst, start_power, end_power):
+    new_matrix = []
+    for element in lst:
+        row = []
+        for power in range(start_power, end_power + 1):
+            row.append(element ** power)
+        new_matrix.append(row)
     return new_matrix
 
-def matmul(M, N):
-    return
+def matmul(A, B):
+    if len(A) == 0 or len(B) == 0: #Nytt fixar error när tom lista skickas in
+        return []
+    if len(A[0]) != len(B):
+        raise ValueError("Matrices cannot be multiplied")
 
-def invert(M):
-    return
+    n = len(A)
+    k = len(B)
+    m = len(B[0])
+
+    C = []
+
+    for i in range(n):
+        row = []
+
+        for j in range(m):
+            total = 0
+
+            for t in range(k):
+                total += A[i][t] * B[t][j]
+
+            row.append(total)
+
+        C.append(row)
+
+    return C
+
+
+def invert(A):
+    a = A[0][0]
+    b = A[0][1]
+    c = A[1][0]
+    d = A[1][1]
+
+    det = a * d - b * c
+
+    if det == 0:
+        raise ValueError("Matrix is not invertible")
+
+    Ainv = [[d / det, -b / det],
+            [-c / det, a / det]]
+
+    return Ainv
 
 def loadtxt(filename):
     try:
@@ -56,4 +105,3 @@ def loadtxt(filename):
                 return
         M.append(a)
     return M
-print(loadtxt("chirps.txt"))
