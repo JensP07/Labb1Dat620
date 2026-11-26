@@ -18,20 +18,7 @@ def transpose(matrix): #Antar man kan kolla på elementet i column n och sen lä
                 row_transpose = []
 
     return matrix_transpose
-""" Original code
-def powers(list,start_power,end_power): #Antar att start_ end_ kommer vara det vi ska iterera över
-    row = []
-    new_matrix = []
-    entries_in_list = len(list)
-    for entry_n in range(entries_in_list): #Antalet element att gå igenom
-        element = list[entry_n] #Vilket element i listan den ska kolla på
-        for power in range(start_power,end_power): #Elementet ska upphöjas, läggas i en lista, sen tar listan slut när alla element har använts
-            new_entry = element**power
-            row.append(new_entry) #row = row + [new entry], Lägger till det nya elementet i en rad
-            if len(row) == end_power:
-                new_matrix.append(row)
-                row = []
-    return new_matrix """
+
 
 def powers(lst, start_power, end_power):
     new_matrix = []
