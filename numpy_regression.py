@@ -23,7 +23,6 @@ Xpt = Xp.transpose()
 
 a = matmul(invert(matmul(Xpt,Xp)),matmul(Xpt,Yp))
 a = a[:,0]
-print(a)
 
 def poly(a,x): #tar fram y(x) för alla x i x, med koefficienter a
     Y = []
